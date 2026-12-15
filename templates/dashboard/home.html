@@ -1,0 +1,899 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Expense Tracker</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #0B1120;
+            color: #E5E7EB;
+            padding: 30px 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .brand-icon {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #2563EB, #06B6D4);
+            border-radius: 13px;
+            font-size: 23px;
+            box-shadow: 0 5px 18px rgba(37, 99, 235, 0.25);
+        }
+
+        .header h1 {
+            font-size: 25px;
+            font-weight: 600;
+            color: #F8FAFC;
+        }
+
+        .header p {
+            color: #94A3B8;
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 12px 19px;
+            background: linear-gradient(135deg, #2563EB, #06B6D4);
+            color: white;
+            text-decoration: none;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 18px rgba(37, 99, 235, 0.3);
+        }
+
+        /* Main Cards */
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .card {
+            background: #151F32;
+            border: 1px solid #263449;
+            border-radius: 14px;
+            padding: 22px;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: #3B82F6;
+        }
+
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card-label {
+            color: #94A3B8;
+            font-size: 13px;
+        }
+
+        .card-icon {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 11px;
+            font-size: 20px;
+            background: rgba(96, 165, 250, 0.12);
+        }
+
+        .income-icon {
+            background: rgba(52, 211, 153, 0.12);
+        }
+
+        .expense-icon {
+            background: rgba(251, 113, 133, 0.12);
+        }
+
+        .card h2 {
+            font-size: 25px;
+            margin-top: 14px;
+            font-weight: 600;
+            overflow-wrap: anywhere;
+        }
+
+        .balance-card {
+            background: linear-gradient(135deg, #1D4ED8, #0E7490);
+            border: none;
+        }
+
+        .balance-card .card-label,
+        .balance-card h2 {
+            color: white;
+        }
+
+        .balance-card .card-icon {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .income-color {
+            color: #34D399;
+        }
+
+        .expense-color {
+            color: #FB7185;
+        }
+
+        .blue-color {
+            color: #60A5FA;
+        }
+
+        /* Sections */
+        .section {
+            background: #151F32;
+            border: 1px solid #263449;
+            border-radius: 14px;
+            padding: 24px;
+            margin-bottom: 25px;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #F8FAFC;
+            margin-bottom: 20px;
+        }
+
+        /* Summary Cards */
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .summary-card {
+            background: #1D2A40;
+            padding: 18px;
+            border-radius: 10px;
+            border: 1px solid #2D3D55;
+            min-width: 0;
+        }
+
+        .summary-card p {
+            color: #94A3B8;
+            font-size: 12px;
+        }
+
+        .summary-card h3 {
+            margin-top: 9px;
+            font-size: 19px;
+            overflow-wrap: anywhere;
+        }
+
+        /* Charts */
+        .charts-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.4fr;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .chart-box {
+            background: #151F32;
+            border: 1px solid #263449;
+            border-radius: 14px;
+            padding: 22px;
+            min-width: 0;
+        }
+
+        .chart-box h2 {
+            font-size: 17px;
+            margin-bottom: 20px;
+        }
+
+        .chart-container {
+            position: relative;
+            max-width: 380px;
+            height: 280px;
+            margin: auto;
+        }
+
+        .bar-chart-container {
+            position: relative;
+            height: 280px;
+        }
+
+        /* Filters */
+        .filter-form {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 22px;
+        }
+
+        input, select {
+            background: #1D2A40;
+            color: #E5E7EB;
+            border: 1px solid #34445C;
+            padding: 11px;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 12px;
+            outline: none;
+            min-width: 130px;
+        }
+
+        input:focus, select:focus {
+            border-color: #3B82F6;
+        }
+
+        input::placeholder {
+            color: #64748B;
+        }
+
+        select option {
+            background: #151F32;
+        }
+
+        .filter-form button {
+            background: #2563EB;
+            color: white;
+            border: none;
+            padding: 11px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .reset {
+            color: #60A5FA;
+            text-decoration: none;
+            padding: 10px;
+            font-size: 13px;
+        }
+
+        /* Transaction List */
+        .transaction {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            background: #1D2A40;
+            border: 1px solid #2D3D55;
+            border-left: 4px solid #34D399;
+            padding: 17px;
+            border-radius: 10px;
+            margin-bottom: 12px;
+            transition: 0.3s;
+        }
+
+        .transaction:hover {
+            background: #22324B;
+            border-color: #3B82F6;
+        }
+
+        .transaction.expense {
+            border-left-color: #FB7185;
+        }
+
+        .details {
+            line-height: 1.9;
+            font-size: 12px;
+            color: #94A3B8;
+            overflow-wrap: anywhere;
+        }
+
+        .details strong {
+            color: #F8FAFC;
+            font-size: 14px;
+        }
+
+        .type-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.4px;
+            margin-bottom: 5px;
+        }
+
+        .income-badge {
+            background: rgba(52, 211, 153, 0.12);
+            color: #34D399;
+        }
+
+        .expense-badge {
+            background: rgba(251, 113, 133, 0.12);
+            color: #FB7185;
+        }
+
+        .income .amount {
+            color: #34D399;
+        }
+
+        .expense .amount {
+            color: #FB7185;
+        }
+
+        .actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 12px;
+            flex-shrink: 0;
+        }
+
+        .actions a {
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .actions a:hover {
+            text-decoration: underline;
+        }
+
+        .actions form {
+            margin: 0;
+        }
+
+        .edit {
+            color: #60A5FA;
+        }
+
+        .delete {
+            color: #FB7185;
+        }
+
+        .delete-button {
+            background: none;
+            border: none;
+            color: #FB7185;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            padding: 0;
+        }
+
+        .delete-button:hover {
+            text-decoration: underline;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 40px 15px;
+            background: #1D2A40;
+            border: 1px dashed #34445C;
+            border-radius: 12px;
+        }
+
+        .empty-icon {
+            font-size: 35px;
+            margin-bottom: 12px;
+        }
+
+        .empty-state h3 {
+            color: #F8FAFC;
+            font-size: 16px;
+            margin-bottom: 7px;
+        }
+
+        .empty-state p {
+            color: #94A3B8;
+            font-size: 12px;
+            margin-bottom: 17px;
+        }
+
+        .footer {
+            text-align: center;
+            color: #64748B;
+            font-size: 12px;
+            padding: 15px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 800px) {
+            .cards,
+            .summary-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .charts-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 550px) {
+            body {
+                padding: 18px 12px;
+            }
+
+            .header {
+                align-items: flex-start;
+            }
+
+            .header h1 {
+                font-size: 20px;
+            }
+
+            .brand-icon {
+                width: 42px;
+                height: 42px;
+            }
+
+            .cards,
+            .summary-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .card h2 {
+                font-size: 22px;
+            }
+
+            .section {
+                padding: 17px;
+            }
+
+            .transaction {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .actions {
+                padding-top: 5px;
+            }
+
+            .filter-form input,
+            .filter-form select,
+            .filter-form button {
+                width: 100%;
+            }
+
+            .chart-box {
+                padding: 16px;
+            }
+
+            .chart-container {
+                height: 250px;
+            }
+
+            .bar-chart-container {
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Header -->
+    <div class="header">
+        <div class="brand">
+            <div class="brand-icon">₹</div>
+
+            <div>
+                <h1>Personal Expense Tracker</h1>
+                <p>Manage your money. Track your progress.</p>
+            </div>
+        </div>
+
+        <a href="/transactions/add/" class="btn">
+            + Add Transaction
+        </a>
+    </div>
+
+    <!-- Overall Financial Cards -->
+    <div class="cards">
+
+        <div class="card balance-card">
+            <div class="card-top">
+                <p class="card-label">Total Balance</p>
+                <div class="card-icon">₹</div>
+            </div>
+            <h2>₹{{ balance|floatformat:2 }}</h2>
+        </div>
+
+        <div class="card">
+            <div class="card-top">
+                <p class="card-label">Total Income</p>
+                <div class="card-icon income-icon">↗</div>
+            </div>
+            <h2 class="income-color">
+                ₹{{ income|floatformat:2 }}
+            </h2>
+        </div>
+
+        <div class="card">
+            <div class="card-top">
+                <p class="card-label">Total Expenses</p>
+                <div class="card-icon expense-icon">↘</div>
+            </div>
+            <h2 class="expense-color">
+                ₹{{ expense|floatformat:2 }}
+            </h2>
+        </div>
+
+    </div>
+
+    <!-- Monthly Summary -->
+    <div class="section">
+        <h2 class="section-title">Monthly Summary</h2>
+
+        <div class="summary-grid">
+
+            <div class="summary-card">
+                <p>Monthly Income</p>
+                <h3 class="income-color">
+                    ₹{{ monthly_income|floatformat:2 }}
+                </h3>
+            </div>
+
+            <div class="summary-card">
+                <p>Monthly Expenses</p>
+                <h3 class="expense-color">
+                    ₹{{ monthly_expense|floatformat:2 }}
+                </h3>
+            </div>
+
+            <div class="summary-card">
+                <p>Monthly Balance</p>
+                <h3 class="blue-color">
+                    ₹{{ monthly_balance|floatformat:2 }}
+                </h3>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Expense Analysis -->
+    <div class="section">
+        <h2 class="section-title">Expense Analysis</h2>
+
+        <div class="summary-grid">
+
+            <div class="summary-card">
+                <p>Highest Spending Category</p>
+                <h3 class="blue-color">{{ highest_category }}</h3>
+                <p>₹{{ highest_category_amount|floatformat:2 }}</p>
+            </div>
+
+            <div class="summary-card">
+                <p>Total Transactions</p>
+                <h3 class="blue-color">{{ total_transactions }}</h3>
+            </div>
+
+            <div class="summary-card">
+                <p>Average Expense</p>
+                <h3 class="blue-color">
+                    ₹{{ average_expense|floatformat:2 }}
+                </h3>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Charts -->
+    <div class="charts-grid">
+
+        <div class="chart-box">
+            <h2>Financial Overview</h2>
+
+            <div class="chart-container">
+                <canvas id="myChart"></canvas>
+            </div>
+        </div>
+
+        <div class="chart-box">
+            <h2>Category-wise Expenses</h2>
+
+            <div class="bar-chart-container">
+                <canvas id="categoryChart"></canvas>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Transaction History -->
+    <div class="section">
+
+        <h2 class="section-title">Transaction History</h2>
+
+        <!-- Search and Filters -->
+        <form method="GET" class="filter-form">
+
+            <input
+                type="text"
+                name="search"
+                placeholder="Search transactions..."
+                value="{{ search }}"
+            >
+
+            <select name="type">
+                <option value="">All Transactions</option>
+
+                <option value="income"
+                    {% if selected_type == 'income' %}selected{% endif %}>
+                    Income
+                </option>
+
+                <option value="expense"
+                    {% if selected_type == 'expense' %}selected{% endif %}>
+                    Expense
+                </option>
+            </select>
+
+            <select name="category">
+                <option value="">All Categories</option>
+
+                {% for c in categories %}
+                    <option value="{{ c.id }}"
+                        {% if selected_category == c.id|stringformat:"s" %}selected{% endif %}>
+                        {{ c.name }}
+                    </option>
+                {% endfor %}
+            </select>
+
+            <input
+                type="date"
+                name="start_date"
+                value="{{ start_date }}"
+                title="Start date"
+            >
+
+            <input
+                type="date"
+                name="end_date"
+                value="{{ end_date }}"
+                title="End date"
+            >
+
+            <button type="submit">Apply Filters</button>
+
+            <a href="/" class="reset">Reset</a>
+
+        </form>
+
+        <!-- Transaction List -->
+        {% for t in transactions %}
+
+            <div class="transaction {% if t.type == 'income' %}income{% else %}expense{% endif %}">
+
+                <div class="details">
+
+                    {% if t.type == 'income' %}
+                        <span class="type-badge income-badge">↗ INCOME</span>
+                    {% else %}
+                        <span class="type-badge expense-badge">↘ EXPENSE</span>
+                    {% endif %}
+
+                    <br>
+
+                    <strong>
+                        {{ t.category.name|default:"Uncategorized" }}
+                    </strong>
+
+                    <br>
+
+                    Description:
+                    {{ t.description|default:"No description" }}
+
+                    <br>
+
+                    Date:
+                    {{ t.date|date:"d M Y" }}
+
+                    <br>
+
+                    <strong class="amount">
+                        {% if t.type == 'income' %}+{% else %}-{% endif %}
+                        ₹{{ t.amount|floatformat:2 }}
+                    </strong>
+
+                </div>
+
+                <div class="actions">
+
+                    <a href="/transactions/edit/{{ t.id }}/" class="edit">
+                        ✎ Edit
+                    </a>
+
+                    <!-- Delete Transaction Form -->
+                    <form method="POST"
+                          action="/transactions/delete/{{ t.id }}/"
+                          onsubmit="return confirm('Are you sure you want to delete this transaction?');">
+
+                        {% csrf_token %}
+
+                        <button type="submit" class="delete delete-button">
+                            Delete
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        {% empty %}
+
+            <div class="empty-state">
+                <div class="empty-icon">📊</div>
+                <h3>No transactions found</h3>
+                <p>Your transactions will appear here once you add them.</p>
+
+                <a href="/transactions/add/" class="btn">
+                    + Add Your First Transaction
+                </a>
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+    <div class="footer">
+        Personal Expense Tracker | Manage your finances smartly.
+    </div>
+
+</div>
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+    // Financial Overview Doughnut Chart
+
+    const ctx = document.getElementById('myChart');
+
+    new Chart(ctx, {
+        type: 'doughnut',
+
+        data: {
+            labels: ['Income', 'Expense'],
+
+            datasets: [{
+                data: [{{ income }}, {{ expense }}],
+
+                backgroundColor: [
+                    '#34D399',
+                    '#FB7185'
+                ],
+
+                borderColor: '#151F32',
+                borderWidth: 5,
+                hoverOffset: 8
+            }]
+        },
+
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+
+            plugins: {
+                legend: {
+                    position: 'bottom',
+                    labels: {
+                        color: '#CBD5E1',
+                        padding: 20,
+                        font: {
+                            family: 'Poppins'
+                        }
+                    }
+                }
+            }
+        }
+    });
+
+
+    // Category-wise Expense Bar Chart
+
+    const categoryCtx = document.getElementById('categoryChart');
+
+    new Chart(categoryCtx, {
+        type: 'bar',
+
+        data: {
+            labels: {{ category_labels|safe }},
+
+            datasets: [{
+                label: 'Expense Amount (₹)',
+
+                data: {{ category_amounts|safe }},
+
+                backgroundColor: '#3B82F6',
+
+                borderRadius: 7,
+                maxBarThickness: 55
+            }]
+        },
+
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+
+            plugins: {
+                legend: {
+                    labels: {
+                        color: '#CBD5E1',
+                        font: {
+                            family: 'Poppins'
+                        }
+                    }
+                }
+            },
+
+            scales: {
+                x: {
+                    ticks: {
+                        color: '#94A3B8'
+                    },
+                    grid: {
+                        display: false
+                    }
+                },
+
+                y: {
+                    beginAtZero: true,
+
+                    ticks: {
+                        color: '#94A3B8'
+                    },
+
+                    grid: {
+                        color: '#263449'
+                    }
+                }
+            }
+        }
+    });
+
+</script>
+
+</body>
+</html>
