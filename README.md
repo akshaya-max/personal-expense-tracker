@@ -31,3 +31,9 @@ A web-based Personal Expense Tracker built using Python and Django. It helps use
 
 ```bash
 git clone https://github.com/akshaya-max/expense-tracker.git
+
+## Screenshots
+
+### Dashboard
+
+![Personal Expense Tracker Dashboard](screenshots/dashboard.png)
